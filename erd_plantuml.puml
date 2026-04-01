@@ -1,0 +1,119 @@
+@startuml ERD_QuanLyCoSoVatChat
+!theme plain
+skinparam linetype ortho
+
+title ERD - Hệ thống Quản lý Cơ sở Vật chất (Firestore Schema)
+
+entity "Account" as acc {
+  * id : string <<PK>>
+  --
+  username : string
+  password : string (hashed)
+  role : enum(superadmin,admin,checker,user)
+  active : boolean
+  createdAt : datetime
+  fullName : string
+  dob : string
+  avatarUrl : string
+}
+
+entity "Area" as area {
+  * id : string <<PK>> (name)
+  --
+  name : string
+  createdAt : datetime
+}
+
+entity "Room" as room {
+  * id : string <<PK>> (name)
+  --
+  name : string
+  createdAt : datetime
+  * areaId : string <<FK>>
+}
+
+entity "Device" as dev {
+  * id : string <<PK>>
+  --
+  name : string
+  status : enum(Đang dùng,Hư,Đã qua sử dụng,Khác,Mới)
+  checker : string
+  checkedAt : datetime
+  updatedAt : datetime
+  * roomId : string <<FK>>
+  * areaId : string <<FK>>
+}
+
+entity "Inventory" as inv {
+  * id : string <<PK>> (type/name)
+  --
+  total : integer
+  status : enum(Đang dùng,Mới,Đã qua sử dụng,Hư,Khác)
+  updatedAt : datetime
+}
+
+entity "InventoryHistory" as invh {
+  * id : string <<PK>>
+  --
+  action : enum(import,export,update)
+  qty : integer
+  status : string
+  timestamp : datetime
+  * inventoryId : string <<FK>>
+}
+
+entity "Borrow" as borrow {
+  * id : string <<PK>>
+  --
+  fullName : string
+  username : string
+  className : string
+  areaId : string
+  roomId : string
+  deviceName : string
+  handoverAt : datetime
+  returnedAt : datetime?
+  isReturned : boolean
+  createdAt : datetime
+  updatedAt : datetime
+  * accountId : string <<FK>> (inferred)
+}
+
+entity "Report" as report {
+  * id : string <<PK>>
+  --
+  deviceName : string
+  reporterName : string
+  className : string
+  description : string
+  status : enum(pending,checking,resolved)
+  createdAt : datetime
+  updatedAt : datetime
+  * accountId : string <<FK>> (reporterId)
+}
+
+' Relationships
+area ||--o{ room : "contains"
+room ||--o{ dev : "contains"
+
+acc ||--o{ borrow : "borrows (1 user - * borrows)"
+acc ||--o{ report : "reports (1 user - * reports)"
+
+inv ||--o{ invh : "has history"
+
+' Reference relationships (Firestore denormalized refs)
+borrow }o--|| area : "references"
+borrow }o--|| room : "references"
+borrow }o--|| dev : "borrows device name"
+
+report }o--|| dev : "reports on"
+
+note top of dev : "Devices hierarchically under\nArea > Room > Devices"
+note top of inv : "Separate inventory tracking\nwith quantity & history"
+note right of borrow : "Tracks borrowing with\nreturn status"
+note bottom of report : "Broken device reports\nwith workflow status"
+
+@enduml
+
+' Usage: Paste this code into https://www.plantuml.com/plantuml/uml/
+' to render the interactive ERD diagram.

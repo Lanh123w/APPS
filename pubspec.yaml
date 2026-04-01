@@ -1,0 +1,48 @@
+name: quan_ly_co_so_vat_chat
+description: "Quản lý cơ sở vật chất"
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  firebase_core: ^4.3.0
+  crypto: ^3.0.3
+  image_picker: ^1.0.0
+  cloud_firestore: ^6.1.1
+  firebase_storage: ^13.0.5
+  shared_preferences: ^2.3.2
+  flutter_plugin_android_lifecycle: ^2.0.33
+  fl_chart: ^1.1.1
+  path_provider: ^2.1.2
+  # gói pdf để tạo file PDF
+  pdf: ^3.11.0
+  # nếu muốn in hoặc chia sẻ file PDF
+  printing: ^5.13.0
+  syncfusion_flutter_pdf: ^32.1.23
+  file_selector: ^1.0.0
+  auto_size_text: ^3.0.0
+  marquee: ^2.3.0
+  excel: ^4.0.2
+  rename: ^3.1.0
+  package_info_plus: ^8.0.2
+  font_awesome_flutter: ^10.7.0
+  firebase_auth: ^6.2.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/Logo.jpeg
+    - assets/default_avatar.png
+    - assets/fonts/SVN-Times New Roman.ttf

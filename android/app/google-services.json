@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "492485551796",
+    "project_id": "facility-manager-dae4d",
+    "storage_bucket": "facility-manager-dae4d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:492485551796:android:3d82468e2e25496815d9e1",
+        "android_client_info": {
+          "package_name": "com.example.facility_manager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXUuJHpkMIs13Vdn4Q6ru92qyuNQz404E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

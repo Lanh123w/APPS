@@ -1,0 +1,108 @@
+@startuml screens_quanlycosovatchat
+!define RECTANGLE class
+skinparam backgroundColor white
+skinparam rectangle {
+  BackgroundColor<<login>> #lightblue
+  BackgroundColor<<home>> #lightgreen
+  BackgroundColor<<admin>> #orange
+  BackgroundColor<<checker>> #yellow
+  BackgroundColor<<user>> #pink
+  BackgroundColor<<common>> #lightgrey
+  BorderColor black
+  FontSize 11
+}
+
+title Sơ đồ Màn hình App - Quản lý Cơ sở Vật chất\n(Desktop/Mobile Responsive)
+
+' Login Screen
+rectangle "LoginPage\n<<login>>" as login {
+  [Tên đăng nhập]
+  [Mật khẩu]
+  [Nhớ mật khẩu]
+  [Đăng nhập]
+  note right: Lockout 5+ lần sai
+}
+
+' Home Dashboard
+rectangle "HomePage\n<<home>>" as home {
+  [HeaderBanner\nLogo + Title]
+  [Xin chào USER\nRole: checker]
+  [GridView Cards\n2-4 cols responsive]
+  [AppFooter]
+}
+
+login --> home : Auth Success
+
+' Common pages
+rectangle "ProfilePage\n<<common>>" as profile
+rectangle "InfoPage\n<<common>>" as info
+rectangle "DeviceFilterPage\n<<common>>" as filter
+
+home ..> profile : Hồ sơ cá nhân
+home ..> info : Thông tin app
+home ..> filter : Tìm kiếm & lọc
+
+' User flow
+rectangle "UserViewPage\n<<user>>" as userview
+rectangle "BorrowManagementPage\n<<user>>" as borrow {
+  [Lớp] [Thiết bị] [Khu/Phòng]
+  [Lưu phiếu mượn]
+  [Báo hỏng]
+}
+
+home ..> userview : Xem thiết bị
+home ..> borrow : Thiết bị cho mượn
+
+' Checker flow
+rectangle "CheckerPage\n<<checker>>" as checker {
+  [Chọn Khu > Phòng > Thiết bị]
+  [Trạng thái: Đang dùng/Hư]
+  [Người kiểm tra]
+  [Cập nhật]
+}
+
+rectangle "DeviceStatsPage\n<<checker>>" as stats
+rectangle "MaintenancePage\n<<checker>>" as maint
+
+home ..> checker : Cập nhật thiết bị
+home ..> stats : Thống kê
+home ..> maint : Bảo trì
+
+' Admin flow
+rectangle "ManageCampusPage\n<<admin>>" as campus
+rectangle "ManageAccountsPage\n<<admin>>" as accounts {
+  [Tạo tài khoản]
+  [List + Edit/Delete]
+}
+
+rectangle "ManageOnlinePage\n<<admin>>" as online
+rectangle "ReportManagementPage\n<<admin>>" as reports
+rectangle "ReportExportPage\n<<admin>>" as export {
+  [PDF/Excel Export]
+}
+
+rectangle "InventoryPage\n<<admin>>" as inventory
+
+home ..> campus : Quản lý khu/phòng
+home ..> accounts : Quản lý tài khoản
+home ..> online : Quản lý online
+home ..> reports : Quản lý báo hỏng
+home ..> export : Xuất báo cáo
+home ..> inventory : Tồn kho
+
+note right of home
+  Admin: 12+ cards
+  Checker: 6 cards  
+  User: 4 cards
+  Responsive GridView
+  Navigator.push()
+end note
+
+note bottom
+  UI Pattern:
+  • Scaffold + AppBar + Body + Footer
+  • Firebase Realtime sync
+  • Role-based visibility
+end note
+
+@enduml
